@@ -5,6 +5,7 @@ Aplicación de consola en Java para administrar empleados, clientes, préstamos,
 ## Qué incluye
 
 - Registro y consulta de empleados y clientes, con documento único entre ambos tipos.
+- Consulta de préstamos asociados a cada cliente.
 - Préstamos asociados a un cliente y al empleado que los registra.
 - Cálculo del monto total, cuota mensual y fecha de vencimiento.
 - Registro de abonos, histórico de pagos y actualización del saldo y estado.
@@ -77,7 +78,8 @@ El histórico de pagos se usa para reconstruir el saldo pendiente cuando se vuel
 2. Elige `5. Crear préstamo`, selecciona los identificadores y digita capital, porcentaje, cuotas y fecha.
 3. Usa `6. Listar préstamos` para consultar monto total, cuota, saldo y vencimiento.
 4. Elige `7. Registrar pago` para registrar un abono. Un pago igual al saldo cambia el estado a `PAGADO`.
-5. Usa `8. Ver histórico de pagos` y `9. Reportes de cartera` para consultar movimientos y vencidos.
+5. Elige `10. Consultar préstamos de un cliente` para ver solo sus préstamos.
+6. Usa `8. Ver histórico de pagos` y `9. Reportes de cartera` para consultar movimientos y vencidos.
 
 ## Repositorio GitHub
 

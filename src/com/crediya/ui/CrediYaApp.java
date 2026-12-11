@@ -55,6 +55,7 @@ public class CrediYaApp {
             System.out.println("7. Registrar pago");
             System.out.println("8. Ver histórico de pagos");
             System.out.println("9. Reportes de cartera");
+            System.out.println("10. Consultar préstamos de un cliente");
             System.out.println("0. Salir");
             System.out.print("Elige una opción: ");
             switch (teclado.nextLine().trim()) {
@@ -67,6 +68,7 @@ public class CrediYaApp {
                 case "7": registrarPago(); break;
                 case "8": listarPagos(); break;
                 case "9": mostrarReportes(); break;
+                case "10": consultarPrestamosCliente(); break;
                 case "0": continuar = false; break;
                 default: System.out.println("Opción no válida. Intenta de nuevo.");
             }
@@ -181,6 +183,28 @@ public class CrediYaApp {
         clientes.forEach(System.out::println);
     }
 
+    private static void consultarPrestamosCliente() {
+        System.out.println("\n--- Préstamos asociados a un cliente ---");
+        if (clientes.isEmpty()) {
+            System.out.println("Todavía no hay clientes registrados.");
+            return;
+        }
+        clientes.forEach(System.out::println);
+        Cliente cliente = buscarCliente(leerEnteroPositivo("ID del cliente: "));
+        if (cliente == null) {
+            System.out.println("No existe ese cliente.");
+            return;
+        }
+        List<Prestamo> asociados = prestamos.stream()
+                .filter(prestamo -> prestamo.getCliente().getId() == cliente.getId())
+                .collect(java.util.stream.Collectors.toList());
+        if (asociados.isEmpty()) {
+            System.out.println("El cliente no tiene préstamos registrados.");
+            return;
+        }
+        System.out.println("Préstamos de " + cliente.getNombre() + ":");
+        asociados.forEach(System.out::println);
+    }
     private static void crearPrestamo() {
         System.out.println("\n--- Crear préstamo ---");
         if (clientes.isEmpty() || empleados.isEmpty()) {
