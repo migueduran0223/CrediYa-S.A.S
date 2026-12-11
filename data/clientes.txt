@@ -1,0 +1,2 @@
+1|María Gómez|52300100|maria.gomez@example.test|3005550101
+2|Carlos Pérez|80123456|carlos.perez@example.test|3005550102

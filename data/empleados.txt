@@ -1,0 +1,2 @@
+1|Ana Torres|1001001001|ana.torres@crediya.test|Asesora|2200000.00
+2|Luis Rojas|1002002002|luis.rojas@crediya.test|Cajero|2000000.00
